@@ -4,11 +4,11 @@
 
 <h1 align="center">Gracián Baena · Professional Deck</h1>
 
-<h3 align="center">Customer Success · Customer Operations · Data · Applied AI</h3>
+<h3 align="center">Customer Success &amp; RevOps Strategist | Data × AI × Automation</h3>
 
 <p align="center"><strong>I turn operational friction into systems people can understand, adopt and use.</strong></p>
 
-<p align="center"><em>Murcia, Spain · Remote &amp; international collaboration · Spanish / English / Italian</em></p>
+<p align="center"><em>Murcia, Spain · Remote &amp; international collaboration · Spanish (native) · English C1 · Italian C1</em></p>
 
 <p align="center"><a href="https://gracianb.github.io/professional-deck/"><strong>Explore the portfolio</strong></a> &nbsp;·&nbsp; <a href="https://gracianb.github.io/professional-deck/proyecto-bodytone.html"><strong>See a real case</strong></a> &nbsp;·&nbsp; <a href="https://gracianb.github.io/GracianB/apply.html?track=professional&amp;focus=customer-success"><strong>Resume &amp; applications</strong></a></p>
 
@@ -19,7 +19,7 @@
 
 Customer Success is not simply answering questions. It is understanding why customers get stuck, what teams need to respond, where information breaks down and how to turn those insights into better operations.
 
-My experience spans **16+ years in customer-facing roles, leadership and operations**, including international SaaS and cross-functional work. The connecting thread is the same: **people → processes → trustworthy information → useful systems → adoption**.
+My experience spans **16+ years in customer-facing roles, leadership and operations**, including up to 80 international B2B SaaS accounts at Minderest (2021–2024) and the Customer Success, support and data function at Bodytone (2025–2026). The connecting thread is the same: **people → processes → trustworthy information → useful systems → adoption**.
 
 I work at the intersection of relationship management and the machinery that supports it: onboarding, enablement, customer knowledge, workflows, pricing context, quality, reporting and collaboration with product and technical teams.
 

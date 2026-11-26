@@ -31,7 +31,7 @@
   <rect x="334" y="148" width="230" height="8" fill="#22231f"/><rect x="334" y="148" width="202" height="8" fill="#f3d437"/>
   <text x="334" y="180" fill="#8a897f" font-family="Consolas, Monaco, monospace" font-size="12">Power BI / Storytelling</text>
   <rect x="334" y="190" width="230" height="6" fill="#22231f"/><rect x="334" y="190" width="202" height="6" fill="#f3d437"/>
-  <text x="334" y="220" fill="#8a897f" font-family="Consolas, Monaco, monospace" font-size="12">SQL / Excel / Power Query</text>
+  <text x="334" y="220" fill="#8a897f" font-family="Consolas, Monaco, monospace" font-size="12">SQL / Excel / Pandas</text>
   <rect x="334" y="230" width="230" height="6" fill="#22231f"/><rect x="334" y="230" width="198" height="6" fill="#f3d437"/>
   <text x="334" y="260" fill="#8a897f" font-family="Consolas, Monaco, monospace" font-size="12">Python / Pandas</text>
   <rect x="334" y="270" width="230" height="6" fill="#22231f"/><rect x="334" y="270" width="191" height="6" fill="#f3d437"/>

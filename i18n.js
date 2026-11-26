@@ -289,7 +289,7 @@
     careerA1: "Sistemas CS + IA + datos",
     careerA2: "SaaS global · pricing · Big Data",
     careerA3: "QA a escala · ops globales",
-    careerA4: "ECI 5 centros · P&L · CX",
+    careerA4: "Dirección de tiendas · retail · CX",
     careerB1: "Presencia · hábitos · facilitación",
     careerB2: "Salud mental IT + ES",
     careerB3: "Clases · talleres · inclusión",
@@ -304,35 +304,36 @@
         company: "BODYTONE",
         title: "Data Analyst & Head of Customer Success",
         meta: "Jornada completa · Murcia · Presencial · 1 año 1 mes",
-        summary: "Automatización, Zendesk, Power BI, GenAI, chatbots y liderazgo CS. Sistema live + Academy.",
+        summary: "Customer Success, soporte, datos y automatización: Zendesk, Power BI, HubSpot y SQL. Sistema live + Academy.",
         copy: [
-          "El puesto se publicó como Customer Care Data Analyst; el trabajo real cubrió datos, Customer Success y el sistema de soporte de punta a punta.",
+          "El puesto se publicó como Customer Care Data Analyst; el trabajo real cubrió Customer Success, soporte, la función de datos y el sistema de soporte de punta a punta.",
+          "Lideré un equipo de 10 personas más 50 técnicos, con procesos, documentación y coordinación entre departamentos.",
           "Rol híbrido de liderazgo y construcción: conecté Customer Success, datos e IA para bajar fricción operativa y mejorar la decisión del equipo.",
           "Diseñé y activé el Bodytone Support OS (Help Center live + Zendesk): intenciones, enrutado, automatización, seguimiento y capa de reporting en Power BI.",
           "Desarrollé apps internas, chatbots con LLM y automatizaciones con Python/GenAI: desde herramientas de productividad hasta integraciones que redujeron carga operativa del equipo.",
           "Creé e impartí Bodytone Academy: primera formación interna de IA aplicada a procesos y productividad, con criterio de uso y hábito de equipo."
         ],
-        skills: ["Customer Success", "Power BI", "Python", "Zendesk", "GenAI", "Chatbots", "LLM", "Apps", "Automatización", "Liderazgo", "Academy"]
+        skills: ["Customer Success", "Zendesk", "Power BI", "HubSpot", "SQL", "Python", "GenAI", "Chatbots", "Automatización", "Liderazgo", "Academy"]
       },
       minderest: {
         period: "MAR 2021 — MAR 2024",
         company: "MINDEREST",
-        title: "Customer Success Specialist",
-        meta: "Jornada completa · Murcia · Remoto · 3 años 1 mes · cartera global",
-        summary: "Cartera global B2B: pricing intelligence, Big Data, adopción y retención multilingüe.",
+        title: "Customer Success Specialist, Pricing Intelligence",
+        meta: "Jornada completa · Murcia · Remoto · 3 años 1 mes · cartera internacional",
+        summary: "SaaS B2B de pricing intelligence para eCommerce: hasta 80 cuentas internacionales, venta consultiva, upsell y retención.",
         copy: [
-          "Gestioné una cartera internacional de clientes SaaS (ecommerce / pricing intelligence) con onboarding, formación y seguimiento de valor.",
-          "Traduje datos de mercado y variables competitivas en acciones de pricing y retención, en coordinación con producto y equipos multilingües.",
-          "Acompañé a cuentas en la interpretación de Big Data e IA aplicada al análisis de precios, reforzando adopción y ventaja competitiva del cliente.",
-          "Operé en remoto con estándares altos de comunicación, priorización y reporting — base del perfil CS × datos que desarrollo hoy."
+          "Gestioné hasta 80 cuentas SaaS B2B internacionales de pricing intelligence para eCommerce: onboarding, formación, adopción y retención en varios países e idiomas.",
+          "Venta consultiva y gestión comercial sobre la cartera: upsell y cuota sobre cuentas existentes.",
+          "Coordiné con Ventas, producto e ingeniería de software para resolver necesidades de cliente y priorizar mejoras.",
+          "Traduje datos de mercado y variables competitivas en acciones de pricing y retención. Herramientas: HubSpot, Zendesk, Jira y Atlassian."
         ],
-        skills: ["SaaS B2B", "Customer Success", "Pricing", "Big Data", "Ecommerce", "Retención", "Multilingüe"]
+        skills: ["SaaS B2B", "Customer Success", "Venta consultiva", "Upsell", "Pricing", "eCommerce", "HubSpot", "Zendesk", "Jira", "Multilingüe"]
       },
       majorel: {
         period: "ENE 2020 — MAR 2021",
-        company: "MAJOREL PORTUGAL · GOOGLE / YOUTUBE",
-        title: "Content Operations",
-        meta: "Jornada completa · operación internacional",
+        company: "MAJOREL · PROYECTO GOOGLE / YOUTUBE",
+        title: "Senior Content Reviewer & Wellness Ambassador",
+        meta: "Jornada completa · Lisboa · operación internacional",
         summary: "Content QA, política y consistencia en una operación internacional de alto volumen.",
         copy: [
           "Trabajé en una operación internacional ligada a Google/YouTube, aplicando políticas y criterios de calidad sobre contenido a escala.",
@@ -343,23 +344,23 @@
       solaris: {
         period: "ENE 2017 — ENE 2020",
         company: "SOLARIS / MASVISIÓN",
-        title: "Director de tienda",
+        title: "Director de tiendas",
         meta: "Jornada completa · Madrid · 3 años 1 mes",
-        summary: "P&L, equipos, ventas y CX en retail óptico · 3 años de dirección.",
+        summary: "Equipos, ventas y CX en retail óptico · 3 años de dirección.",
         copy: [
-          "Dirigí tienda de óptica y gafas de sol con responsabilidad de P&L, servicio y resultado comercial.",
+          "Dirigí tiendas de óptica y gafas de sol con responsabilidad de servicio y resultado comercial.",
           "Seleccioné, formé y lideré equipo; implanté acciones de venta y fidelización con seguimiento de indicadores.",
           "Coordiné inventario, pedidos y proveedores; ajusté oferta según tendencia y comportamiento de cliente.",
           "Base sólida de liderazgo en primera línea: decidir con dato de tienda, gente y caja — no solo con teoría."
         ],
-        skills: ["Dirección de tienda", "P&L", "Equipos", "Ventas", "Inventario", "CX"]
+        skills: ["Dirección de tiendas", "Equipos", "Ventas", "Inventario", "CX"]
       },
       eci: {
         period: "JUN 2015 — DIC 2016",
         company: "EL CORTE INGLÉS",
-        title: "Retail Operations",
+        title: "Store Manager · gestión de retail",
         meta: "Jornada completa · Madrid",
-        summary: "Servicio, ventas, formación y operación diaria en primera línea.",
+        summary: "Gestión de retail: servicio, ventas, formación y operación diaria en primera línea.",
         copy: [
           "Trabajé en retail de alto estándar con foco en servicio, venta, operación y experiencia de cliente.",
           "La etapa reforzó disciplina de primera línea: ejecución, coordinación y atención a personas en un entorno exigente."
@@ -433,9 +434,9 @@
     capH2: "Lo que sé hacer.<br><em>Lo que puedes abrir.</em>",
     capP: "Del negocio al software: cada especialidad enlaza con un trabajo verificable.",
     caps: [
-      ["01", "STRATEGIC", "Customer Success", "Stakeholders · coordinación · onboarding · adopción · retención · KPIs", "92"],
+      ["01", "STRATEGIC", "Customer Success", "Onboarding · adopción · retención · venta consultiva · HubSpot · Jira", "92"],
       ["02", "ANALYTICAL", "Datos & BI", "Power BI · SQL · Excel · Pandas · storytelling", "88"],
-      ["03", "BUILDER", "IA & automatización", "Python · APIs · GenAI · Chatbots · LLM · Zendesk · Apps Script", "86"],
+      ["03", "BUILDER", "IA & automatización", "Python · APIs · GenAI · Chatbots · Zapier · Zendesk · Apps Script", "86"],
       ["04", "HUMAN", "Personas & liderazgo", "Equipos · yoga · facilitación · mindfulness", "94"]
     ],
     academyH: "No solo implanto IA. Enseño al equipo a usarla con criterio.",
@@ -446,23 +447,23 @@
     eduP: "Apps, integraciones, dashboards y sistemas reales.",
     eduListLabel: "FORMACIÓN",
     eduItems: [
-      ["2025", "AI Visualization · Columbia"],
-      ["2023", "IT Automation · Google"],
+      ["2025", "Learning AI Through Visualization · Columbia"],
+      ["2023", "IT Automation with Python · Google"],
       ["2022", "Data Science · Coursera"],
       ["2015", "Tripulante de Cabina de Pasajeros · Esatur Formación"],
       ["2012", "Grado Turismo · Erasmus"],
-      ["2011", "Diplomatura Turismo · Murcia"]
+      ["2008–11", "Diplomatura en Turismo · Universidad de Murcia"]
     ],
     langIndex: "IDIOMAS",
     langEyebrow: "WORKING LANGUAGES",
     langH2: "Tres idiomas.<br><em>Uso profesional real.</em>",
-    langP: "Español, inglés e italiano: cliente, equipo, documentación y entornos internacionales.",
+    langP: "Español nativo, inglés C1 e italiano C1: cliente, equipo, documentación y entornos internacionales.",
     langEsName: "Español",
     langEsLevel: "Nativo",
     langEnName: "Inglés",
-    langEnLevel: "Profesional",
+    langEnLevel: "C1",
     langItName: "Italiano",
-    langItLevel: "Profesional",
+    langItLevel: "C1",
     contactIndex: "CONTACTO",
     contactEyebrow: "DONDE EMPIEZA LO SIGUIENTE",
     contactH2: "Hablemos.<br><em>Lo siguiente se construye.</em>",
@@ -825,7 +826,7 @@
     careerA1: "CS systems + AI + data",
     careerA2: "Global SaaS · pricing · Big Data",
     careerA3: "QA at scale · global ops",
-    careerA4: "ECI 5 sites · P&L · CX",
+    careerA4: "Store leadership · retail · CX",
     careerB1: "Presence · habits · facilitation",
     careerB2: "Mental health IT + ES",
     careerB3: "Classes · workshops · inclusion",
@@ -840,35 +841,36 @@
         company: "BODYTONE",
         title: "Data Analyst & Head of Customer Success",
         meta: "Full-time · Murcia · On-site · 1 year 1 month",
-        summary: "Automation, Zendesk, Power BI, GenAI, chatbots and CS leadership. Live system + Academy.",
+        summary: "Customer Success, support, data and automation: Zendesk, Power BI, HubSpot and SQL. Live system + Academy.",
         copy: [
-          "Posted as Customer Care Data Analyst; the actual work covered data, Customer Success and the support system end to end.",
+          "Posted as Customer Care Data Analyst; the actual work covered Customer Success, support, the data function and the support system end to end.",
+          "Led a team of 10 people plus 50 technicians, with processes, documentation and cross-department coordination.",
           "Hybrid leadership and build role: I connected Customer Success, data and AI to cut operational friction and improve team decisions.",
           "I designed and shipped Bodytone Support OS (live Help Center + Zendesk): intents, routing, automation, follow-up and Power BI reporting.",
           "I built internal apps, LLM-powered chatbots and automations with Python/GenAI: from productivity tools to integrations that reduced the team's operational load.",
           "I created and delivered Bodytone Academy: first internal AI training for processes and productivity, with usage criteria and team habit."
         ],
-        skills: ["Customer Success", "Power BI", "Python", "Zendesk", "GenAI", "Chatbots", "LLM", "Apps", "Automation", "Leadership", "Academy"]
+        skills: ["Customer Success", "Zendesk", "Power BI", "HubSpot", "SQL", "Python", "GenAI", "Chatbots", "Automation", "Leadership", "Academy"]
       },
       minderest: {
         period: "MAR 2021 — MAR 2024",
         company: "MINDEREST",
-        title: "Customer Success Specialist",
-        meta: "Full-time · Murcia · Remote · 3 years 1 month · global book",
-        summary: "Global B2B book: pricing intelligence, Big Data, adoption and multilingual retention.",
+        title: "Customer Success Specialist, Pricing Intelligence",
+        meta: "Full-time · Murcia · Remote · 3 years 1 month · international portfolio",
+        summary: "B2B SaaS pricing intelligence for eCommerce: up to 80 international accounts, consultative selling, upsell and retention.",
         copy: [
-          "I managed an international SaaS customer book (ecommerce / pricing intelligence) with onboarding, training and value follow-up.",
-          "I translated market data and competitive variables into pricing and retention actions, with product and multilingual teams.",
-          "I helped accounts interpret Big Data and AI-assisted pricing analysis to strengthen adoption and customer advantage.",
-          "I operated remotely with high standards of communication, prioritization and reporting — the base of my CS × data profile today."
+          "Managed up to 80 international B2B SaaS pricing-intelligence accounts for eCommerce: onboarding, training, adoption and retention across countries and languages.",
+          "Consultative selling and commercial management across the portfolio: upsell and quota on existing accounts.",
+          "Coordinated with Sales, product and software engineering to resolve customer needs and prioritise improvements.",
+          "Turned market data and competitive variables into pricing and retention actions. Tools: HubSpot, Zendesk, Jira and Atlassian."
         ],
-        skills: ["SaaS B2B", "Customer Success", "Pricing", "Big Data", "Ecommerce", "Retention", "Multilingual"]
+        skills: ["B2B SaaS", "Customer Success", "Consultative selling", "Upsell", "Pricing", "eCommerce", "HubSpot", "Zendesk", "Jira", "Multilingual"]
       },
       majorel: {
         period: "JAN 2020 — MAR 2021",
-        company: "MAJOREL PORTUGAL · GOOGLE / YOUTUBE",
-        title: "Content Operations",
-        meta: "Full-time · international operation",
+        company: "MAJOREL · GOOGLE / YOUTUBE PROJECT",
+        title: "Senior Content Reviewer & Wellness Ambassador",
+        meta: "Full-time · Lisbon · international operation",
         summary: "Content QA, policy and consistency in a high-volume international operation.",
         copy: [
           "I worked in an international operation linked to Google/YouTube, applying policy and quality criteria to content at scale.",
@@ -881,21 +883,21 @@
         company: "SOLARIS / MASVISIÓN",
         title: "Store Director",
         meta: "Full-time · Madrid · 3 years 1 month",
-        summary: "P&L, teams, sales and CX in optical retail · 3 years of leadership.",
+        summary: "Teams, sales and CX in optical retail · 3 years of leadership.",
         copy: [
-          "I directed an optical/sunglasses store with P&L ownership, service standards and commercial results.",
+          "I directed optical and sunglasses stores, owning service standards and commercial results.",
           "I hired, trained and led the team; ran sales and loyalty actions with KPI follow-up.",
           "I coordinated inventory, orders and suppliers; adjusted assortment from trends and customer behaviour.",
           "Solid front-line leadership base: decide with store data, people and cash — not theory alone."
         ],
-        skills: ["Store leadership", "P&L", "Teams", "Sales", "Inventory", "CX"]
+        skills: ["Store leadership", "Teams", "Sales", "Inventory", "CX"]
       },
       eci: {
         period: "JUN 2015 — DEC 2016",
         company: "EL CORTE INGLÉS",
-        title: "Retail Operations",
+        title: "Store Manager · Retail Management",
         meta: "Full-time · Madrid",
-        summary: "Service, sales, training and daily front-line operations.",
+        summary: "Retail management: service, sales, training and daily front-line operations.",
         copy: [
           "I worked in high-standard retail focused on service, sales, operations and customer experience.",
           "The stage reinforced front-line discipline: execution, coordination and customer attention in a demanding environment."
@@ -969,9 +971,9 @@
     capH2: "What I can do.<br><em>What you can open.</em>",
     capP: "From business to software: every capability links to verifiable work.",
     caps: [
-      ["01", "STRATEGIC", "Customer Success", "Stakeholders · coordination · onboarding · adoption · retention · KPIs", "92"],
+      ["01", "STRATEGIC", "Customer Success", "Onboarding · adoption · retention · consultative selling · HubSpot · Jira", "92"],
       ["02", "ANALYTICAL", "Data & BI", "Power BI · SQL · Excel · Pandas · storytelling", "88"],
-      ["03", "BUILDER", "AI & automation", "Python · APIs · GenAI · Chatbots · LLM · Zendesk · Apps Script", "86"],
+      ["03", "BUILDER", "AI & automation", "Python · APIs · GenAI · Chatbots · Zapier · Zendesk · Apps Script", "86"],
       ["04", "HUMAN", "People & leadership", "Teams · yoga · facilitation · mindfulness", "94"]
     ],
     academyH: "I don't just ship AI. I teach the team to use it with judgement.",
@@ -982,23 +984,23 @@
     eduP: "Apps, integrations, dashboards and real systems.",
     eduListLabel: "EDUCATION",
     eduItems: [
-      ["2025", "AI Visualization · Columbia"],
-      ["2023", "IT Automation · Google"],
+      ["2025", "Learning AI Through Visualization · Columbia"],
+      ["2023", "IT Automation with Python · Google"],
       ["2022", "Data Science · Coursera"],
       ["2015", "Cabin Crew (TCP) · Esatur Formación"],
       ["2012", "Tourism Degree · Erasmus"],
-      ["2011", "Tourism Diploma · Murcia"]
+      ["2008–11", "Diploma in Tourism · University of Murcia"]
     ],
     langIndex: "LANGUAGES",
     langEyebrow: "WORKING LANGUAGES",
     langH2: "Three languages.<br><em>Real professional use.</em>",
-    langP: "Spanish, English and Italian across customers, teams, documentation and international environments.",
+    langP: "Native Spanish, C1 English and C1 Italian across customers, teams, documentation and international environments.",
     langEsName: "Spanish",
     langEsLevel: "Native",
     langEnName: "English",
-    langEnLevel: "Professional",
+    langEnLevel: "C1",
     langItName: "Italian",
-    langItLevel: "Professional",
+    langItLevel: "C1",
     contactIndex: "CONTACT",
     contactEyebrow: "WHERE THE NEXT CHAPTER STARTS",
     contactH2: "Let's talk.<br><em>What's next gets built.</em>",
