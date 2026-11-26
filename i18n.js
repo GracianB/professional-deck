@@ -307,8 +307,7 @@
         summary: "Customer Success, soporte, datos y automatización: Zendesk, Power BI, HubSpot y SQL. Sistema live + Academy.",
         copy: [
           "El puesto se publicó como Customer Care Data Analyst; el trabajo real cubrió Customer Success, soporte, la función de datos y el sistema de soporte de punta a punta.",
-          "Lideré un equipo de 10 personas más 50 técnicos, con procesos, documentación y coordinación entre departamentos.",
-          "Rol híbrido de liderazgo y construcción: conecté Customer Success, datos e IA para bajar fricción operativa y mejorar la decisión del equipo.",
+          "Rol híbrido de liderazgo y construcción: lideré un equipo de 10 personas más 50 técnicos, con procesos, documentación y coordinación entre departamentos, y conecté Customer Success, datos e IA para bajar fricción operativa.",
           "Diseñé y activé el Bodytone Support OS (Help Center live + Zendesk): intenciones, enrutado, automatización, seguimiento y capa de reporting en Power BI.",
           "Desarrollé apps internas, chatbots con LLM y automatizaciones con Python/GenAI: desde herramientas de productividad hasta integraciones que redujeron carga operativa del equipo.",
           "Creé e impartí Bodytone Academy: primera formación interna de IA aplicada a procesos y productividad, con criterio de uso y hábito de equipo."
@@ -844,8 +843,7 @@
         summary: "Customer Success, support, data and automation: Zendesk, Power BI, HubSpot and SQL. Live system + Academy.",
         copy: [
           "Posted as Customer Care Data Analyst; the actual work covered Customer Success, support, the data function and the support system end to end.",
-          "Led a team of 10 people plus 50 technicians, with processes, documentation and cross-department coordination.",
-          "Hybrid leadership and build role: I connected Customer Success, data and AI to cut operational friction and improve team decisions.",
+          "Hybrid leadership and build role: I led a team of 10 people plus 50 technicians, with processes, documentation and cross-department coordination, and connected Customer Success, data and AI to cut operational friction.",
           "I designed and shipped Bodytone Support OS (live Help Center + Zendesk): intents, routing, automation, follow-up and Power BI reporting.",
           "I built internal apps, LLM-powered chatbots and automations with Python/GenAI: from productivity tools to integrations that reduced the team's operational load.",
           "I created and delivered Bodytone Academy: first internal AI training for processes and productivity, with usage criteria and team habit."
