@@ -4,7 +4,7 @@
 
 <h1 align="center">Gracián Baena · Professional Deck</h1>
 
-<h3 align="center">Customer Success &amp; RevOps Strategist | Data × AI × Automation</h3>
+<h3 align="center">Senior Customer Success | SaaS · Customer Operations · RevOps · AI Automation</h3>
 
 <p align="center"><strong>I turn operational friction into systems people can understand, adopt and use.</strong></p>
 
@@ -12,6 +12,12 @@
 
 <p align="center"><a href="https://gracianb.github.io/professional-deck/"><strong>Explore the portfolio</strong></a> &nbsp;·&nbsp; <a href="https://gracianb.github.io/professional-deck/proyecto-bodytone.html"><strong>See a real case</strong></a> &nbsp;·&nbsp; <a href="https://gracianb.github.io/GracianB/apply.html?track=professional&amp;focus=customer-success"><strong>Resume &amp; applications</strong></a></p>
 
+
+---
+
+> **Positioning:** I help SaaS teams improve customer adoption, retention and operational efficiency by combining Customer Success experience with data, automation and applied AI.
+
+**Looking for:** senior Customer Success, Customer Operations, RevOps and adjacent data/automation roles. The portfolio separates professional experience, public demonstrations and independent experiments so each claim can be inspected on its own terms.
 
 ---
 
@@ -93,4 +99,3 @@ I am interested in meaningful challenges involving **Customer Success, Customer 
 <p align="center"><strong>People first. Evidence over hype. Systems worth using.</strong></p>
 
 <p align="center"><a href="https://gracianb.github.io/GracianB/"><strong>The personal hub</strong></a> &nbsp;·&nbsp; <a href="https://gracianb.github.io/yoga-instructor/"><strong>Yoga Instructor</strong></a> &nbsp;·&nbsp; <a href="https://gracianb.github.io/systems-lab/"><strong>Systems Lab</strong></a></p>
-
