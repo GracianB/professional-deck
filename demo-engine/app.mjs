@@ -12,7 +12,7 @@ const monetary=new Set(['monthlyRecurringRevenue','weeklyServiceCost','attribute
 const session=()=>sessions.get(active);
 const announce=t=>{$('status').textContent=t;};
 function safe(fn){try{fn();}catch(e){announce('Action rejected: check the value, available capacity or scenario format.');}}
-function apply(action){safe(()=>{session().dispatch(action);render(false);announce('Decision applied. Metrics recalculated.');});}
+function apply(action){try{session().dispatch(action);render(false);announce('Decision applied. Metrics recalculated.');}catch{render();announce('Decision rejected. Previous scenario values restored.');}}
 function numberField(name,value,min,max,step,onChange){const l=el('label',name,'field'),i=el('input');i.type='number';i.min=min;i.max=max;i.step=step;i.value=value;i.addEventListener('change',()=>{if(!i.value||!i.checkValidity()){announce('Enter a valid number within the displayed bounds.');return;}onChange(i.valueAsNumber);});l.append(i);return l;}
 function button(text,fn){const b=el('button',text);b.type='button';b.addEventListener('click',fn);return b;}
 function table(headers,rows){const wrap=el('div',undefined,'scroll'),t=el('table'),h=el('thead'),tr=el('tr');headers.forEach(x=>{const th=el('th',x);th.scope='col';tr.append(th);});h.append(tr);t.append(h);const body=el('tbody');rows.forEach(row=>{const tr=el('tr');row.forEach(x=>tr.append(el('td',String(x))));body.append(tr);});t.append(body);wrap.append(t);return wrap;}
