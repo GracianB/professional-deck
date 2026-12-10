@@ -50,9 +50,9 @@ An evidence-led look at support operations around Zendesk, service knowledge, ro
 
 An interactive demonstration of data quality, structured decisions, rules and explainable workflows. **It uses fictional/sample data; it is not a live customer CRM or an autonomous business approval system.**
 
-**[E-commerce Ops Studio · Open the agency operations demo](./ecom-ops-studio.html)**
+**[A Day at Boost · Try the e-commerce agency operating simulation](./ecom-ops-studio.html)**
 
-A browser-only workspace for fictional e-commerce agency accounts: client health signals, paid media unit-economics scenarios, incident response, human-reviewed workflow proposals, customer communication drafts and local CSV checks. **It is not connected to an ad platform, analytics source, CRM or external AI service.**
+A connected, browser-only operating simulation for Boost Ecom Ads. Twelve modules follow a synthetic opportunity through enrichment, explainable qualification, reviewed outreach drafts, pipeline, conversion, onboarding, customer intelligence, operations, contribution scenarios, executive reporting and a simulated NEXUS control center. **A Day at Boost** turns that shared state into a reproducible workday. The design brings together my Customer Success leadership, international client work, SaaS pricing, Zendesk, Power BI and automation/AI prototyping. It uses fictional data only: there is no LinkedIn scraping, outreach backend, external sending, ad-platform connection or campaign change.
 
 **[Systems Lab · Explore the wider technical universe](https://gracianb.github.io/systems-lab/)**
 
