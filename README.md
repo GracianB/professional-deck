@@ -50,6 +50,10 @@ An evidence-led look at support operations around Zendesk, service knowledge, ro
 
 An interactive demonstration of data quality, structured decisions, rules and explainable workflows. **It uses fictional/sample data; it is not a live customer CRM or an autonomous business approval system.**
 
+**[E-commerce Ops Studio · Open the agency operations demo](./ecom-ops-studio.html)**
+
+A browser-only workspace for fictional e-commerce agency accounts: client health signals, paid media unit-economics scenarios, incident response, human-reviewed workflow proposals, customer communication drafts and local CSV checks. **It is not connected to an ad platform, analytics source, CRM or external AI service.**
+
 **[Systems Lab · Explore the wider technical universe](https://gracianb.github.io/systems-lab/)**
 
 My experimental world of interfaces, automation and applied AI, including showcases of local/private applications that are clearly distinguished from public services.
