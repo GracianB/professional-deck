@@ -26,6 +26,8 @@ const outreachAdapter = createDraftOnlyOutreachAdapter();
 const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const defaults = () => ({
   activeModule: "discovery", dayMode: false, dayIndex: 0, dayDone: [],
+  dayChoices: { leadId: SAMPLE_OPPORTUNITIES[0].id, accountName: "Forma Studio", incident: "resolve", incidentEvidence: 65, automation: "approve", growth: "hold", pipeline: "meeting", draft: "" },
+  dayNotice: "",
   leads: finderAdapter.discover().map((x, i) => ({ ...x, signals: [{ fit: 4, intent: 4, evidence: 3, access: 3 }, { fit: 4, intent: 3, evidence: 4, access: 3 }, { fit: 3, intent: 4, evidence: 3, access: 4 }][i], enriched: false, enrichment: null, score: null, draft: "", draftStatus: "", draftReviewed: false, pipeline: "New", onboarding: "" })),
   leadId: SAMPLE_OPPORTUNITIES[0].id,
   accounts: [], selectedAccount: "Forma Studio", incidentReviewed: [], workflow: { proposed: false, approved: false },
@@ -41,7 +43,10 @@ export function createBoostWorkspace({ root, portfolio, onPortfolioChange = () =
   const initialPortfolio = portfolio.map((x) => structuredClone(x));
   const notify = (event, detail = {}) => emit(event, detail);
   const lead = () => state.leads.find((x) => x.id === state.leadId);
-  const account = () => state.accounts.find((x) => x.id === state.selectedAccount) || state.accounts[0];
+  const account = () => state.accounts.find((x) => x.id === state.selectedAccount || x.name === state.selectedAccount)
+    || portfolio.find((x) => x.id === state.selectedAccount || x.name === state.selectedAccount)
+    || state.accounts[0]
+    || portfolio[0];
   const economics = () => calculateUnitEconomics(state.economics);
   const review = (leadItem) => { leadItem.enriched = true; leadItem.score = scoreOpportunity(leadItem.signals); };
   const activeIncident = () => {
@@ -53,16 +58,80 @@ export function createBoostWorkspace({ root, portfolio, onPortfolioChange = () =
   const open = (id) => { state.activeModule = id; state.dayMode = false; render(); };
   const completeDayTask = (index) => {
     if (state.dayDone.includes(index)) return;
+    state.dayNotice = "";
+    state.leadId = state.dayChoices.leadId;
     const leadItem = lead();
-    if (index === 0) { review(leadItem); leadItem.pipeline = "Qualified"; event("day-opportunity-prioritized", { id: leadItem.id, scoreBand: leadItem.score.band }); }
-    if (index === 1) { const weakest = [...portfolio].sort((a,b) => a.health-b.health)[0]; if (weakest) { state.selectedAccount = weakest.name; event("day-client-prioritized", { status: weakest.health < 50 ? "risk" : "watch" }); } }
-    if (index === 2) { const c = account(); if (c) { c.health = Math.min(100, c.health + 12); c.items = Math.max(0, c.items - 1); c.tracking = 92; state.incidentReviewed.push(c.name); event("incident-plan-reviewed", { status: "resolved-simulation" }); } }
-    if (index === 3) { state.workflow.proposed = true; state.workflow.approved = true; state.workflow.action = "Create a measurement triage task with evidence attached"; event("workflow-proposal-reviewed", { status: "approved-simulation" }); }
-    if (index === 4) { const results = compareSpendScenarios(state.economics); const best = results.reduce((a,b) => b.contributionBeforeFixedCosts > a.contributionBeforeFixedCosts ? b : a); state.growthChoice = best.adjustment === 0 ? "hold" : best.adjustment < 0 ? "defend" : "test-growth"; event("growth-scenario-reviewed", { action: state.growthChoice }); }
-    if (index === 5) { leadItem.draft = outreachAdapter.prepare({ opportunity: leadItem, body: buildDraft(leadItem) }).body; leadItem.draftStatus="draft-only"; leadItem.draftReviewed = outreachAdapter.review({opportunityId:leadItem.id,body:leadItem.draft,status:leadItem.draftStatus}).reviewed; event("outreach-draft-reviewed", { id: leadItem.id, status: "draft-only" }); }
-    if (index === 6) { if (!leadItem.score) review(leadItem); leadItem.pipeline = "Discovery meeting proposed"; event("pipeline-decision-recorded", { id: leadItem.id, status: "meeting-proposed" }); }
-    if (index === 7) { state.report = makeReport(); event("executive-report-generated", { status: "ready" }); }
-    state.dayDone.push(index); state.dayIndex = Math.min(DAY.length - 1, index + 1); change();
+    if (index === 0) {
+      review(leadItem);
+      leadItem.pipeline = "Qualified";
+      const status = `${leadItem.name} · ${leadItem.score.score}/100 · ${leadItem.score.band}`;
+      state.decisions.push({ event: "day-opportunity-prioritized", status });
+      event("day-opportunity-prioritized", { id: leadItem.id, scoreBand: leadItem.score.band });
+    }
+    if (index === 1) {
+      const chosen = portfolio.find((x) => x.name === state.dayChoices.accountName) || portfolio.slice().sort((a,b)=>a.health-b.health)[0];
+      if (chosen) {
+        state.selectedAccount = chosen.name;
+        const status = `${chosen.name} · health ${chosen.health}/100`;
+        state.decisions.push({ event: "day-client-prioritized", status });
+        event("day-client-prioritized", { status: chosen.health < 50 ? "risk" : chosen.health < 70 ? "watch" : "healthy" });
+      }
+    }
+    if (index === 2) {
+      const c = account();
+      if (c && state.dayChoices.incident === "resolve" && state.dayChoices.incidentEvidence >= 50) {
+        c.health = Math.min(100, c.health + 12);
+        c.items = Math.max(0, c.items - 1);
+        c.tracking = 92;
+        state.incidentReviewed.push(c.name);
+        const status = `${c.name} · resolution recorded · health ${c.health}/100`;
+        state.decisions.push({ event: "incident-plan-reviewed", status });
+        event("incident-plan-reviewed", { status: "resolved-simulation" });
+      } else {
+        const status = `${c?.name || "Selected client"} · hold and gather more evidence`;
+        state.decisions.push({ event: "incident-held", status });
+        event("incident-plan-reviewed", { status: "held-for-evidence" });
+      }
+    }
+    if (index === 3) {
+      state.workflow.proposed = true;
+      state.workflow.approved = state.dayChoices.automation === "approve";
+      state.workflow.action = "Create a measurement triage task with evidence attached";
+      const status = state.workflow.approved ? "Approved in simulation · no external action" : "Rejected in simulation · no external action";
+      state.decisions.push({ event: "workflow-proposal-reviewed", status });
+      event("workflow-proposal-reviewed", { status: state.workflow.approved ? "approved-simulation" : "rejected-simulation" });
+    }
+    if (index === 4) {
+      state.growthChoice = ({ defend: "Defend margin · −15% spend scenario", hold: "Hold current spend", test: "Test growth · +20% spend scenario" })[state.dayChoices.growth];
+      state.decisions.push({ event: "growth-scenario-reviewed", status: state.growthChoice });
+      event("growth-scenario-reviewed", { action: state.dayChoices.growth });
+    }
+    if (index === 5) {
+      const editor = root.querySelector("[data-day-draft]");
+      const reviewed = root.querySelector("[data-day-draft-reviewed]")?.checked;
+      if (!reviewed) { state.dayNotice = "Review the editable draft before recording this step. It will remain unsent."; render(); return; }
+      const body = editor?.value.trim() || buildDraft(leadItem);
+      const prepared = outreachAdapter.prepare({ opportunity: leadItem, body });
+      leadItem.draft = prepared.body;
+      leadItem.draftStatus = prepared.status;
+      leadItem.draftReviewed = outreachAdapter.review(prepared).reviewed;
+      state.decisions.push({ event: "outreach-draft-reviewed", status: `${leadItem.name} · human-reviewed draft · not sent` });
+      event("outreach-draft-reviewed", { id: leadItem.id, status: "draft-only" });
+    }
+    if (index === 6) {
+      if (!leadItem.score) review(leadItem);
+      leadItem.pipeline = state.dayChoices.pipeline === "meeting" ? "Discovery meeting proposed" : "Qualified";
+      const status = `${leadItem.name} · ${leadItem.pipeline}`;
+      state.decisions.push({ event: "pipeline-decision-recorded", status });
+      event("pipeline-decision-recorded", { id: leadItem.id, status: state.dayChoices.pipeline });
+    }
+    if (index === 7) {
+      state.report = makeReport();
+      event("executive-report-generated", { status: "ready" });
+    }
+    state.dayDone.push(index);
+    state.dayIndex = Math.min(DAY.length - 1, index + 1);
+    change();
   };
   function buildDraft(x) {
     const n = x.name;
@@ -70,7 +139,15 @@ export function createBoostWorkspace({ root, portfolio, onPortfolioChange = () =
   }
   function makeReport() {
     const x = lead(); const c = account();
-    return buildExecutiveReport({ opportunity: x, qualification: x.score, outreachStatus: x.draftReviewed ? "Reviewed draft; not sent" : "Draft not reviewed", onboarding: x.onboarding ? { status: x.onboarding, goal: x.goal || "Make contribution visible", measurement: x.metric || "Measurement-source completeness · Analytics owner" } : null, economics: economics(), incident: c && state.incidentReviewed.includes(c.name) ? `${c.name} response recorded in simulation` : activeIncident()?.reason, automation: state.workflow.approved ? "Approved in simulation; no external action" : "No workflow proposal approved", generatedAt: "A Day at Boost · reproducible synthetic scenario" });
+    const incidentDecision = state.decisions.find((item) => item.event === "incident-held" || item.event === "incident-plan-reviewed");
+    const incidentStatus = incidentDecision?.event === "incident-held"
+      ? incidentDecision.status
+      : c && state.incidentReviewed.includes(c.name)
+        ? `${c.name} response recorded in simulation`
+        : activeIncident()?.reason;
+    const report = buildExecutiveReport({ opportunity: x, qualification: x.score, outreachStatus: x.draftReviewed ? "Reviewed draft; not sent" : "Draft not reviewed", onboarding: x.onboarding ? { status: x.onboarding, goal: x.goal || "Make contribution visible", measurement: x.metric || "Measurement-source completeness · Analytics owner" } : null, economics: economics(), incident: incidentStatus, automation: state.workflow.proposed ? state.workflow.approved ? "Approved in simulation; no external action" : "Rejected in simulation; no external action" : "No workflow proposal reviewed", generatedAt: "A Day at Boost · reproducible synthetic scenario" });
+    const dayDecisions = state.decisions.filter((item) => ["day-opportunity-prioritized", "day-client-prioritized", "incident-plan-reviewed", "incident-held", "workflow-proposal-reviewed", "growth-scenario-reviewed", "outreach-draft-reviewed", "pipeline-decision-recorded"].includes(item.event));
+    return `${report}\n\nDAY DECISIONS\n${dayDecisions.map((item) => `- ${item.event}: ${item.status}`).join("\n") || "- No decisions recorded"}\n- Growth direction: ${state.growthChoice || "Not recorded"}`;
   }
   function moduleContent() {
     const x = lead(); const c = account(); const eq = economics(); const scored = x.score || scoreOpportunity(x.signals);
@@ -93,8 +170,29 @@ export function createBoostWorkspace({ root, portfolio, onPortfolioChange = () =
     return pages[state.activeModule] || pages.discovery;
   }
   function dayView() {
-    const i = Math.min(state.dayIndex, DAY.length-1); const d = DAY[i];
-    return `<div class="day-banner"><div><div class="eyebrow">A Day at Boost · reproducible scenario</div><h2>${esc(d[2])}</h2><p>${esc(d[3])}</p></div><div><span class="demo-tag">${d[1]} · Local simulation</span><button class="secondary-btn" data-act="reset-day">Reset day</button></div></div><div class="day-timeline">${DAY.map((t,n)=>`<div class="day-task ${state.dayDone.includes(n)?"done":""} ${i===n?"current":""}"><span>${t[1]}</span><strong>${esc(t[2])}</strong><small>${state.dayDone.includes(n)?"Completed":i===n?"Up next":"Queued"}</small></div>`).join("")}</div><div class="journey-guard">${esc(d[3])}</div><div class="panel panel-pad"><div class="eyebrow">Decision ${i+1} of ${DAY.length}</div><h3>${esc(d[2])}</h3><p>${DAY[i][0]==="discovery"?`Selected lead: ${esc(lead().name)} · explainable score ${lead().score?.score??"ready to assess"}/100`:DAY[i][0]==="intelligence"?`Portfolio accounts: ${portfolio.length}. Select the account you would triage first in Customer Intelligence.`:DAY[i][0]==="incidents"?`Selected client: ${esc(account()?.name||"none")} · record a human-reviewed response.`:DAY[i][0]==="operations"?"A proposal is ready to approve locally, with no external task execution.":DAY[i][0]==="growth"?`Contribution under current assumptions: ${money.format(economics().contributionBeforeFixedCosts)} before fixed costs.`:DAY[i][0]==="outreach"?"Prepare a fact-led draft; it stays editable and unsent.":DAY[i][0]==="pipeline"?`Lead status: ${esc(lead().pipeline)}. Record the discovery next step.`:"The report assembles decisions made during this session."}</p><button class="primary-btn" data-act="complete-day" data-index="${i}">${i===7?"Generate day report":"Record decision and continue"} →</button> ${i>0?`<button class="secondary-btn" data-act="day-module" data-target="${esc(d[0])}">Open ${esc(MODULES.find(m=>m[0]===d[0])?.[1]||d[0])}</button>`:""}</div>${state.report?`<details open><summary>End-of-day executive brief</summary><pre class="journey-output">${esc(state.report)}</pre></details>`:""}<p class="hint">Reset restores the same fictional starting point. All consequences are calculated from shared state.</p>`;
+    const i = Math.min(state.dayIndex, DAY.length - 1);
+    const d = DAY[i];
+    const leadOptions = state.leads.map((x) => `<option value="${esc(x.id)}" ${state.dayChoices.leadId === x.id ? "selected" : ""}>${esc(x.name)} · ${x.score?.score ?? "unscored"}/100</option>`).join("");
+    const accountOptions = portfolio.map((x) => `<option value="${esc(x.name)}" ${state.dayChoices.accountName === x.name ? "selected" : ""}>${esc(x.name)} · health ${x.health}/100</option>`).join("");
+    let choices = "";
+    if (i === 0) choices = `<label class="field">Opportunity to qualify<select data-day-choice="leadId">${leadOptions}</select></label><p class="hint">The selected lead will be scored with visible fit, intent, evidence and access weights.</p>`;
+    if (i === 1) choices = `<label class="field">Client to prioritize<select data-day-choice="accountName">${accountOptions}</select></label><p class="hint">Compare the health score and the account's latest signal before deciding who gets attention first.</p>`;
+    if (i === 2) choices = `<label class="field">Evidence completeness <span data-day-evidence-label>${state.dayChoices.incidentEvidence}%</span><input type="range" min="0" max="100" value="${state.dayChoices.incidentEvidence}" data-day-evidence></label><label class="field">Response decision<select data-day-choice="incident"><option value="resolve" ${state.dayChoices.incident === "resolve" ? "selected" : ""}>Resolve after verified checks</option><option value="hold" ${state.dayChoices.incident === "hold" ? "selected" : ""}>Hold and gather more evidence</option></select></label><div class="journey-guard">Resolution requires at least 50% evidence in this illustrative simulation. Below that, the safe outcome is to hold.</div>`;
+    if (i === 3) choices = `<label class="field">Automation proposal<select data-day-choice="automation"><option value="approve" ${state.dayChoices.automation === "approve" ? "selected" : ""}>Approve the triage-task proposal</option><option value="reject" ${state.dayChoices.automation === "reject" ? "selected" : ""}>Reject and request a different proposal</option></select></label><div class="callout">Either decision is recorded locally. No task, message or campaign action is executed.</div>`;
+    if (i === 4) choices = `<div class="table-wrap"><table><thead><tr><th>SCENARIO</th><th>ROAS</th><th>CONTRIBUTION BEFORE FIXED COSTS</th></tr></thead><tbody>${compareSpendScenarios(state.economics).map((x,n)=>`<tr><td>${["Defend · −15% spend","Hold · current spend","Test · +20% spend"][n]}</td><td>${x.roas.toFixed(2)}×</td><td>${money.format(x.contributionBeforeFixedCosts)}</td></tr>`).join("")}</tbody></table></div><label class="field">Recommendation<select data-day-choice="growth"><option value="defend" ${state.dayChoices.growth === "defend" ? "selected" : ""}>Defend margin · −15%</option><option value="hold" ${state.dayChoices.growth === "hold" ? "selected" : ""}>Hold current spend</option><option value="test" ${state.dayChoices.growth === "test" ? "selected" : ""}>Test growth · +20% with a guardrail</option></select></label><p class="hint">Same revenue and margin assumptions across options. This is a scenario comparison, not a forecast or campaign change.</p>`;
+    if (i === 5) choices = `<label class="field">Editable draft<textarea class="field ecosystem-draft" data-day-draft aria-label="A Day at Boost outreach draft">${esc(state.dayChoices.draft || buildDraft(lead()))}</textarea></label><label class="draft-guard"><input type="checkbox" data-day-draft-reviewed ${state.dayChoices.draftReviewed ? "checked" : ""}> I reviewed this draft. Keep it unsent.</label><div class="journey-guard">There is no send control or outreach backend in this demo.</div>`;
+    if (i === 6) choices = `<label class="field">Pipeline next step<select data-day-choice="pipeline"><option value="meeting" ${state.dayChoices.pipeline === "meeting" ? "selected" : ""}>Propose a discovery meeting</option><option value="nurture" ${state.dayChoices.pipeline === "nurture" ? "selected" : ""}>Keep qualified and nurture</option></select></label><p class="hint">Your decision updates the same lead shown in Sales Pipeline.</p>`;
+    const descriptions = [
+      `Selected lead: ${esc(lead().name)}.`,
+      `Portfolio: ${portfolio.length} accounts · selected: ${esc(state.dayChoices.accountName)}.`,
+      `Selected client: ${esc(account()?.name || "none")} · ${esc(activeIncident()?.reason || "review the current signal")}.`,
+      state.workflow.proposed ? "The triage-task proposal is ready for your approval decision." : "Inspect the trigger, action and approval boundary before deciding.",
+      `Contribution at current assumptions: ${money.format(economics().contributionBeforeFixedCosts)} before fixed costs.`,
+      "Prepare a fact-led message that stays editable and unsent.",
+      `Lead: ${esc(lead().name)} · ${esc(lead().pipeline)}.`,
+      "The final brief will list your choices and calculated consequences.",
+    ];
+    return `<div class="day-banner"><div><div class="eyebrow">A Day at Boost · reproducible scenario</div><h2>${esc(d[2])}</h2><p>${esc(d[3])}</p></div><div><span class="demo-tag">${d[1]} · Local simulation</span><button class="secondary-btn" data-act="reset-day">Reset day</button></div></div><div class="day-timeline">${DAY.map((t,n)=>`<div class="day-task ${state.dayDone.includes(n)?"done":""} ${i===n?"current":""}"><span>${t[1]}</span><strong>${esc(t[2])}</strong><small>${state.dayDone.includes(n)?"Completed":i===n?"Decision needed":"Queued"}</small></div>`).join("")}</div><div class="journey-guard">${esc(d[3])}</div><div class="panel panel-pad"><div class="eyebrow">Decision ${i+1} of ${DAY.length}</div><h3>${esc(d[2])}</h3><p>${descriptions[i]}</p>${choices}${state.dayNotice?`<div class="journey-guard" role="alert">${esc(state.dayNotice)}</div>`:""}<button class="primary-btn" data-act="complete-day" data-index="${i}">${i===7?"Generate day report":"Record my decision and continue"} →</button> ${i>0?`<button class="secondary-btn" data-act="day-module" data-target="${esc(d[0])}">Open ${esc(MODULES.find(m=>m[0]===d[0])?.[1]||d[0])}</button>`:""}</div>${state.report?`<details open><summary>End-of-day executive brief</summary><pre class="journey-output">${esc(state.report)}</pre></details>`:""}<p class="hint">Reset restores the same fictional starting point. Your selections determine the calculated consequences.</p>`;
   }
   function render() {
     if (!root) return;
@@ -128,9 +226,20 @@ export function createBoostWorkspace({ root, portfolio, onPortfolioChange = () =
   root.addEventListener("input", (e) => {
     if (e.target.dataset.signal) { lead().signals[e.target.dataset.signal]=Number(e.target.value); const p=root.querySelector(".score-ring");const score=scoreOpportunity(lead().signals); if(p)p.textContent=score.score; }
     if (e.target.dataset.evidence) {state.incidentEvidence=Number(e.target.value);const l=root.querySelector("[data-evidence-label]");if(l)l.textContent=e.target.value+"%";}
+    if (e.target.hasAttribute("data-day-evidence")) {state.dayChoices.incidentEvidence=Number(e.target.value);const l=root.querySelector("[data-day-evidence-label]");if(l)l.textContent=e.target.value+"%";}
+    if (e.target.hasAttribute("data-day-draft")) state.dayChoices.draft=e.target.value;
     if (e.target.dataset.econ) state.economics[e.target.dataset.econ]=Number(e.target.value);
   });
-  root.addEventListener("change", (e) => { if (e.target.dataset.onboard==="goal") lead().goal=e.target.value; if(e.target.dataset.econ){state.economics[e.target.dataset.econ]=Number(e.target.value);render();} });
+  root.addEventListener("change", (e) => {
+    if (e.target.dataset.onboard==="goal") lead().goal=e.target.value;
+    if (e.target.dataset.dayChoice) {
+      const key = e.target.dataset.dayChoice;
+      if (["leadId", "accountName", "incident", "automation", "growth", "pipeline"].includes(key)) state.dayChoices[key]=e.target.value;
+      render();
+    }
+    if (e.target.hasAttribute("data-day-draft-reviewed")) state.dayChoices.draftReviewed=e.target.checked;
+    if(e.target.dataset.econ){state.economics[e.target.dataset.econ]=Number(e.target.value);render();}
+  });
   render();
   function getSnapshot() { return structuredClone({ contractVersion:"boost-workspace/1.0.0", leads:state.leads, accounts:state.accounts, dayDone:state.dayDone, activeModule:state.activeModule, reportReady:Boolean(state.report) }); }
   return { render, open, getSnapshot, subscribe: (listener) => { const handler=(e)=>listener(e.detail); root.addEventListener("boost:state-change",handler); return ()=>root.removeEventListener("boost:state-change",handler); } };

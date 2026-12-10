@@ -3,7 +3,7 @@ import { SAMPLE_OPPORTUNITIES } from "./domain/opportunity.js";
 import { calculateUnitEconomics, compareSpendScenarios } from "./domain/economics.js";
 import { INCIDENT_PLANS } from "./domain/incidents.js";
 import { emitDemoEvent } from "./events.js?v=metagross5-final";
-import { createBoostWorkspace } from "./ecosystem.js?v=metagross5-final";
+import { createBoostWorkspace } from "./ecosystem.js?v=metagross5-decisions2";
 
 "use strict";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
