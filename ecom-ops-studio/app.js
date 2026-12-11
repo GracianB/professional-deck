@@ -17,7 +17,7 @@ const clients=[
  {name:"Morrow Kids",vertical:"Family & toys",owner:"Isabel Vega",health:63,roas:2.9,adoption:73,items:2,spend:17300,renewal:"49 days",signals:["Product feed has 14 rejected items","One client question awaiting a response","ROAS close to agreed floor"],next:"Assign a feed owner and review whether rejected products affect the active campaign set."}
 ];
 const boostExperience=new URLSearchParams(window.location.search).get("experience")==="boost";
-if(boostExperience){document.documentElement.dataset.experience="boost";document.documentElement.dataset.theme="dark";}
+if(boostExperience){document.documentElement.dataset.experience="boost";document.documentElement.dataset.boostRoute="true";document.documentElement.dataset.theme="dark";document.title="A Day at Boost · Gracián Baena";}
 const state={view:"overview",scenario:"steady",selected:null,action:null,audit:[],latestIncident:"",taskDone:new Set(JSON.parse(localStorage.getItem("ecomOpsTasks")||"[]")),journey:{step:0,leadId:SAMPLE_OPPORTUNITIES[0].id,signals:{fit:4,intent:4,evidence:3,access:3},qualification:null,draftReviewed:false,draftApproved:false,draftBody:"",onboarded:false,goal:"Make contribution visible",metric:"Measurement-source completeness",target:95,owner:"Analytics owner",timeline:30,goalsSaved:false,performance:{spend:25000,revenue:85500,grossMargin:.54,agencyFee:3500},performanceReviewed:false,trackingCoverage:88,freshness:"current",incident:null,incidentReviewed:false,workflowPending:false,workflowReviewed:false,report:""}};
 const scenarios={steady:{spend:184200,roas:3.42,margin:18.6,label:"Baseline"},growth:{spend:221040,roas:3.30,margin:16.1,label:"Growth push"},margin:{spend:156570,roas:3.53,margin:20.3,label:"Margin defence"}};
 function showToast(message){const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2400)}
@@ -64,6 +64,7 @@ const tourSlides=[{title:"Start with the business question.",copy:"The workspace
 $("#themeBtn").addEventListener("click",()=>{const root=document.documentElement,next=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=next;localStorage.setItem("ecomOpsTheme",next)});const savedTheme=localStorage.getItem("ecomOpsTheme");if(savedTheme)document.documentElement.dataset.theme=savedTheme;
 boostWorkspace=createBoostWorkspace({root:$("#boostWorkspace"),portfolio:clients,onPortfolioChange:()=>{renderOverview();if(state.view==="clients")renderClients()},emit:emitDemoEvent});
 document.addEventListener("boost:open-first90",()=>go("first90"));
+document.addEventListener("boost:open-portfolio",()=>go("clients"));
 renderOverview();updateEconomics();renderMilestones();
 if(boostExperience){document.documentElement.dataset.experience="boost";document.documentElement.dataset.theme="dark";go("journey");}
 document.documentElement.dataset.appReady="true";

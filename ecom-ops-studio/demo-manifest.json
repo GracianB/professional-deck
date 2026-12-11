@@ -1,6 +1,6 @@
 {
   "id": "ecom-ops-studio",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "title": "Boost E-commerce Operating System",
   "hostContract": "boost-workspace/1.0.0",
   "hostIntegration": "Host-neutral adapter contract. Optional host modules can use the documented snapshot and subscription interface; no external engine API is assumed.",
@@ -30,6 +30,7 @@
     "boost:pipeline-decision-recorded",
     "boost:client-conversion-simulated",
     "boost:onboarding-completed",
+    "boost:onboarding-held",
     "boost:incident-plan-reviewed",
     "boost:workflow-proposed",
     "boost:workflow-proposal-reviewed",
