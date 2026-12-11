@@ -1,0 +1,49 @@
+{
+  "id": "ecom-ops-studio",
+  "version": "2.4.0",
+  "title": "Boost E-commerce Operating System",
+  "hostContract": "boost-workspace/1.0.0",
+  "hostIntegration": "Host-neutral adapter contract. Optional host modules can use the documented snapshot and subscription interface; no external engine API is assumed.",
+  "hostAdapter": {
+    "factory": "createBoostWorkspace",
+    "entry": "./ecosystem.js",
+    "methods": { "getSnapshot": "returns a structured clone of synthetic lead, account, day and report status", "subscribe": "registers a state listener and returns an unsubscribe function" },
+    "events": "boost:<allowlisted-event> DOM CustomEvent with contractVersion boost-workspace/1.0.0 metadata"
+  },
+  "modules": ["Prospect Discovery", "Lead Enrichment", "Lead Scoring", "Decision Center", "Outreach Studio", "Sales Pipeline", "Client Conversion", "Smart Onboarding", "Customer Intelligence", "Account Manager Copilot", "Agency Operations", "E-commerce & Pricing Intelligence", "Creative Intelligence", "Knowledge Assistant", "Growth Intelligence", "Executive Reporting", "Process Orchestration", "What I Could Bring", "A Day at Boost", "Boost Guide interactive walkthrough"],
+  "domainModules": [
+    { "id": "opportunity-qualification", "entry": "./domain/opportunity.js", "sideEffects": false },
+    { "id": "unit-economics", "entry": "./domain/economics.js", "sideEffects": false },
+    { "id": "executive-report", "entry": "./domain/report.js", "sideEffects": false },
+    { "id": "incident-intelligence", "entry": "./domain/incidents.js", "sideEffects": false },
+    { "id": "connected-workspace", "entry": "./ecosystem.js", "sideEffects": true }
+  ],
+  "adapters": [
+    { "id": "finder-pattern", "entry": "./adapters.js", "mode": "synthetic fixtures only", "capabilities": ["discover", "enrich"] },
+    { "id": "local-outreach-review", "entry": "./adapters.js", "mode": "draft and review only", "capabilities": ["prepare", "review"], "send": false }
+  ],
+  "events": [
+    "boost:lead-enriched",
+    "boost:opportunity-qualified",
+    "boost:outreach-draft-reviewed",
+    "boost:pipeline-stage-changed",
+    "boost:pipeline-decision-recorded",
+    "boost:client-conversion-simulated",
+    "boost:onboarding-completed",
+    "boost:onboarding-held",
+    "boost:incident-plan-reviewed",
+    "boost:workflow-proposed",
+    "boost:workflow-proposal-reviewed",
+    "boost:growth-scenario-reviewed",
+    "boost:growth-decision-recorded",
+    "boost:executive-report-generated",
+    "boost:day-opportunity-prioritized",
+    "boost:day-client-prioritized",
+    "boost:pricing-research-question-recorded",
+    "boost:creative-experiment-brief-saved",
+    "boost:account-review-brief-prepared",
+    "boost:knowledge-answer-retrieved"
+  ],
+  "data": { "classification": "synthetic", "externalSources": false },
+  "externalActions": { "linkedinScraping": false, "emailOrDmSend": false, "campaignChanges": false }
+}
