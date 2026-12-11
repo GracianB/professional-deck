@@ -50,9 +50,9 @@ An evidence-led look at support operations around Zendesk, service knowledge, ro
 
 An interactive demonstration of data quality, structured decisions, rules and explainable workflows. **It uses fictional/sample data; it is not a live customer CRM or an autonomous business approval system.**
 
-**[A Day at Boost · Try the e-commerce agency operating simulation](./ecom-ops-studio.html)**
+**[A Day at Boost · Try the e-commerce agency operating simulation](./ecom-ops-studio.html?experience=boost)**
 
-A connected, browser-only operating simulation for Boost Ecom Ads. Twelve modules follow a synthetic opportunity through enrichment, explainable qualification, reviewed outreach drafts, pipeline, conversion, onboarding, customer intelligence, operations, contribution scenarios, executive reporting and a simulated NEXUS control center. **A Day at Boost** turns that shared state into a reproducible workday. The design brings together my Customer Success leadership, international client work, SaaS pricing, Zendesk, Power BI and automation/AI prototyping. It uses fictional data only: there is no LinkedIn scraping, outreach backend, external sending, ad-platform connection or campaign change.
+A connected, browser-only operating simulation for Boost Ecom Ads. Eighteen shared modules follow a synthetic opportunity through enrichment, explainable qualification, a decision center, reviewed outreach drafts, pipeline, conversion, onboarding, customer intelligence, account review, fictional pricing and creative research, operations, contribution scenarios, executive reporting and process orchestration. **A Day at Boost** turns that shared state into a reproducible workday and exports a Markdown executive brief. The tailored launch uses a Bangkok-local scenario clock. The design brings together my Customer Success leadership, international client work, SaaS pricing, Zendesk, Power BI and automation/AI prototyping. It distinguishes professional experience from prototype work and uses fictional data only: there is no LinkedIn scraping, outreach backend, external sending, ad-platform connection or campaign change.
 
 **[Systems Lab · Explore the wider technical universe](https://gracianb.github.io/systems-lab/)**
 

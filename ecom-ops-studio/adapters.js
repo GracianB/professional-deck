@@ -18,7 +18,7 @@ export function createSyntheticFinderAdapter(fixtures = SAMPLE_OPPORTUNITIES) {
   };
 }
 
-/** BRÚJULA-inspired review pattern. There is intentionally no send/backend method. */
+/** Local draft and review pattern. There is intentionally no send/backend method. */
 export function createDraftOnlyOutreachAdapter() {
   return {
     prepare({ opportunity, body }) {
