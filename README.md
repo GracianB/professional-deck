@@ -50,6 +50,10 @@ An evidence-led look at support operations around Zendesk, service knowledge, ro
 
 An interactive demonstration of data quality, structured decisions, rules and explainable workflows. **It uses fictional/sample data; it is not a live customer CRM or an autonomous business approval system.**
 
+**[A Day at Boost · Try the Chloe experience](./ecom-ops-studio.html?experience=boost)**
+
+An English-first introduction offers a 90-second guided path, a ten-decision workday and free exploration. The 18 shared modules follow one synthetic opportunity through enrichment, explainable qualification, reviewed outreach drafts, pipeline, conversion, onboarding, customer intelligence, fictional pricing and creative research, operations, contribution scenarios, reporting and process orchestration. Conversion first creates an onboarding record; the new account enters the client book only after readiness is confirmed. **A Day at Boost** applies reproducible decisions to shared state and exports a Markdown executive brief. Its optional Bangkok note reflects a month in Thailand; the separate hospitality companion remains independent until it has a shareable destination. The design brings together Customer Success leadership, international client work, SaaS pricing, Zendesk, Power BI and automation/AI prototyping. It distinguishes professional experience from prototype work and uses fictional data only: there is no LinkedIn scraping, outreach backend, external sending, ad-platform connection or campaign change.
+
 **[Systems Lab · Explore the wider technical universe](https://gracianb.github.io/systems-lab/)**
 
 My experimental world of interfaces, automation and applied AI, including showcases of local/private applications that are clearly distinguished from public services.
