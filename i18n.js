@@ -1,5 +1,7 @@
-﻿window.GB_I18N = {
+window.GB_I18N = {
   es: {
+    quickRouteAria: "Ruta rápida para reclutadores y equipos", quickRouteTitle: "SI SOLO TIENES 90 SEGUNDOS", quickRouteLead: "Elige una prueba y llega a la información que necesitas sin recorrer todo el portfolio.", quickRouteCase: "Ver un caso real", quickRouteCaseSub: "Bodytone · soporte y adopción", quickRouteApply: "Preparar una candidatura", quickRouteApplySub: "CV, carta y contexto", quickRouteBuild: "Comprobar lo que construyo", quickRouteBuildSub: "Demos y sistemas explorables",
+    quickRouteAria: "A quick route for recruiters and teams", quickRouteTitle: "IF YOU ONLY HAVE 90 SECONDS", quickRouteLead: "Choose one proof point and go straight to what you need without scanning the whole portfolio.", quickRouteCase: "See a real case", quickRouteCaseSub: "Bodytone · support and adoption", quickRouteApply: "Prepare an application", quickRouteApplySub: "Resume, letter and context", quickRouteBuild: "Inspect what I build", quickRouteBuildSub: "Explorable demos and systems",
     engineAria: "Panel operativo interactivo: acceso a sistemas, experiencia y proyectos",
     engineActive: "SEÑAL ACTIVA",
     engineSystems: "Sistemas",
