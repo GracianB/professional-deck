@@ -1,4 +1,4 @@
-import { access, readFile, stat } from "node:fs/promises";
+import { access, readdir, readFile, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -7,9 +7,6 @@ const root = dirname(fileURLToPath(import.meta.url));
 const required = [
   "index.html", "styles.css", "v16-final.css", "v17-atlas.css", "v18-story.css", "v19-final.css", "v20-theme.css", "v20-light.css", "v23-brief.css", "v24-universe.css", "v20-cinema.js", "main.js", "i18n.js", "case.js", "case-pages.css", "case-ui.js",
   "README.md", "favicon.svg", "og-cover.png", "manifest.webmanifest",
-  "Gracian_Baena_CV_2026_ES.pdf", "Gracian_Baena_CV_2026_EN.pdf",
-  "Gracian_Baena_Carta_Presentacion_ES.pdf", "Gracian_Baena_Cover_Letter_EN.pdf",
-  "CV_Gracian_Baena_2026_ES.pdf", "CV_Gracian_Baena_2026_EN.pdf",
   "proyecto-bodytone.html", "proyecto-calculadora.html",
   "proyecto-linkedin.html", "proyecto-outreach.html",
   "404.html", "robots.txt", "sitemap.xml"
@@ -47,7 +44,7 @@ for (const file of required) {
 
 for(const pageName of ["proyecto-bodytone.html","proyecto-calculadora.html","proyecto-linkedin.html","proyecto-outreach.html"]){
   const page=await readFile(join(root,pageName),"utf8");
-  for(const fragment of ["case-pages.css?v=deck-v24","case-ui.js?v=deck-v21","case.js?v=deck-v21","data-case="]){
+  for(const fragment of ["case-pages.css?v=deck-v24","case-ui.js?v=deck-v21","case.js?v=deck-hub-pdfs-20261229","data-case="]){
     if(!page.includes(fragment)) errors.push(pageName+" missing shared case contract "+fragment);
   }
   if(page.includes("nude-beige")) errors.push(pageName+" still uses deprecated beige stylesheet");
@@ -102,9 +99,8 @@ if (!/og-cover\.png/.test(readme) || !/Systems Lab/.test(readme)) errors.push("R
 const packageJson = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 const publicText = [index, i18n, readme].join("\n");
 
-const canonicalDocs="https://gracianb.github.io/GracianB/";
-for(const name of ["Gracian_Baena_CV_2026_ES.pdf","Gracian_Baena_CV_2026_EN.pdf","Gracian_Baena_Carta_Presentacion_ES.pdf","Gracian_Baena_Cover_Letter_EN.pdf"]){
- if(!index.includes(canonicalDocs+name)) errors.push("P41 canonical document missing: "+name);
+for(const name of ["https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_ES.pdf","https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_EN.pdf","https://gracianb.github.io/GracianB/Gracian_Baena_Carta_Presentacion_ES.pdf","https://gracianb.github.io/GracianB/Gracian_Baena_Cover_Letter_EN.pdf"]){
+ if(!index.includes(name)) errors.push("P41 canonical document missing: "+name);
 }
 for(const oldId of ["metodo","trayectoria","capacidades","experiencia-2"]){
  if(new RegExp('<section[^>]*id="'+oldId+'"').test(index))errors.push("P41 obsolete slide still exists: "+oldId);
@@ -220,6 +216,56 @@ for (const script of ["main.js", "i18n.js", "case.js", "scripts/v16-live-smoke.m
   const check = spawnSync(process.execPath, ["--check", join(root, script)], { encoding: "utf8" });
   if (check.status !== 0) errors.push(`${script}: ${check.stderr.trim()}`);
 }
+
+
+// The hub is the only official source of published PDFs.
+const retiredPdfRedirects = {
+  "CV_Gracian_Baena_2026_EN.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_EN.pdf",
+  "CV_Gracian_Baena_2026_ES.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_ES.pdf",
+  "Carta_Gracian_Baena_ES.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_Carta_Presentacion_ES.pdf",
+  "Cover_Letter_Gracian_Baena_EN.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_Cover_Letter_EN.pdf",
+  "Gracian_Baena_CV_2026_EN.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_EN.pdf",
+  "Gracian_Baena_CV_2026_ES.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_ES.pdf",
+  "Gracian_Baena_CV_Yoga_EN.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_CV_Yoga_EN.pdf",
+  "Gracian_Baena_CV_Yoga_ES.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_CV_Yoga_ES.pdf",
+  "Gracian_Baena_Carta_Presentacion_ES.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_Carta_Presentacion_ES.pdf",
+  "Gracian_Baena_Carta_Yoga_ES.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_Carta_Yoga_ES.pdf",
+  "Gracian_Baena_Cover_Letter_EN.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_Cover_Letter_EN.pdf",
+  "Gracian_Baena_Cover_Letter_Yoga_EN.pdf": "https://gracianb.github.io/GracianB/Gracian_Baena_Cover_Letter_Yoga_EN.pdf"
+};
+const notFound = await readFile(join(root, "404.html"), "utf8");
+requireText(notFound, "window.location.replace(target)", "legacy PDF redirect to the hub");
+for (const [legacy, target] of Object.entries(retiredPdfRedirects)) {
+ requireText(notFound, '"' + legacy + '": "' + target + '"', "hub redirect for " + legacy);
+}
+async function checkPdfRetirement(dir = "") {
+ for (const entry of await readdir(join(root, dir), { withFileTypes: true })) {
+  if ([".git", "node_modules", "artifacts"].includes(entry.name)) continue;
+  const rel = dir ? dir + "/" + entry.name : entry.name;
+  if (entry.isDirectory()) {
+   await checkPdfRetirement(rel);
+  } else if (entry.isFile()) {
+   if (/\.pdf$/i.test(rel)) {
+    errors.push("PDF copies must be published only in the GracianB hub: " + rel);
+   } else if (/\.(?:html|js|mjs|css|md|webmanifest|xml)$/i.test(rel)) {
+    const content = await readFile(join(root, rel), "utf8");
+    for (const match of content.matchAll(/(?:href|src)\s*=\s*["']([^"']+\.pdf(?:[?#][^"']*)?)["']/gi)) {
+     if (!match[1].startsWith("https://gracianb.github.io/GracianB/")) {
+      errors.push(rel + " contains a non-canonical PDF link: " + match[1]);
+     }
+    }
+    for (const legacy of Object.keys(retiredPdfRedirects)) {
+     for (const local of ["./" + legacy, "../" + legacy, "/professional-deck/" + legacy]) {
+      if (content.includes('"' + local) || content.includes("'" + local) || content.includes("](" + local)) {
+       errors.push(rel + " contains a retired local PDF link: " + local);
+      }
+     }
+    }
+   }
+  }
+ }
+}
+await checkPdfRetirement();
 
 forbid(index, /href="https:\/\/(?:gracianb\.github\.io\/revops-studio\/|github\.com\/GracianB\/revops-studio)"/i, "unfinished RevOps access");
 if (!index.includes("https://gracianb.github.io/revops-studio/demo.html")) errors.push("RevOps sample-data demo link missing");

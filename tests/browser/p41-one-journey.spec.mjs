@@ -2,10 +2,10 @@ import {test,expect} from "@playwright/test";
 
 const BASE="https://gracianb.github.io/GracianB/";
 const DOCUMENTS={
-  "cv-es":"Gracian_Baena_CV_2026_ES.pdf",
-  "cv-en":"Gracian_Baena_CV_2026_EN.pdf",
-  "letter-es":"Gracian_Baena_Carta_Presentacion_ES.pdf",
-  "letter-en":"Gracian_Baena_Cover_Letter_EN.pdf"
+  "cv-es":"https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_ES.pdf",
+  "cv-en":"https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_EN.pdf",
+  "letter-es":"https://gracianb.github.io/GracianB/Gracian_Baena_Carta_Presentacion_ES.pdf",
+  "letter-en":"https://gracianb.github.io/GracianB/Gracian_Baena_Cover_Letter_EN.pdf"
 };
 test("P41 · eight useful sections, five-stop overview, no old SVG career art",async({page})=>{
  await page.goto("/?lang=es&theme=dark",{waitUntil:"domcontentloaded"});
@@ -31,11 +31,11 @@ test("P41 · eight useful sections, five-stop overview, no old SVG career art",a
 test("P41 · updated document links share one canonical source, language menu updates",async({page})=>{
  await page.goto("/?lang=es",{waitUntil:"domcontentloaded"});
  for(const [key,path] of Object.entries(DOCUMENTS)){
-  await expect(page.locator("#inicio [data-doc='"+key+"']")).toHaveAttribute("href",BASE+path);
-  await expect(page.locator("#contacto [data-doc='"+key+"']")).toHaveAttribute("href",BASE+path);
+  await expect(page.locator("#inicio [data-doc='"+key+"']")).toHaveAttribute("href",path);
+  await expect(page.locator("#contacto [data-doc='"+key+"']")).toHaveAttribute("href",path);
  }
  await page.locator("[data-set-lang='en']").click();
- await expect(page.locator("[data-cv-link]").first()).toHaveAttribute("href",BASE+DOCUMENTS["cv-en"]);
+ await expect(page.locator("[data-cv-link]").first()).toHaveAttribute("href",DOCUMENTS["cv-en"]);
  await expect(page.locator("#contacto [data-doc='letter-en']")).toContainText("Cover letter");
 });
 test("P41 · real dark and light contact and brand on left",async({page})=>{

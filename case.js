@@ -355,7 +355,7 @@
   if (!root || !data) return;
 
   const portfolioHref = `./index.html?lang=${lang}#sistemas`;
-  const cvHref = lang === "en" ? "./Gracian_Baena_CV_2026_EN.pdf" : "./Gracian_Baena_CV_2026_ES.pdf";
+  const cvHref = lang === "en" ? "https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_EN.pdf" : "https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_ES.pdf";
   const accentedTitle = data.title.replace(data.accent, `<em>${data.accent}</em>`);
 
   root.innerHTML = `
