@@ -564,8 +564,8 @@ test.describe("Professional Deck browser E2E", () => {
       "/manifest.webmanifest",
       "/favicon.svg",
       "/og-cover.png",
-      "/Gracian_Baena_CV_2026_ES.pdf",
-      "/Gracian_Baena_CV_2026_EN.pdf"
+      "https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_ES.pdf",
+      "https://gracianb.github.io/GracianB/Gracian_Baena_CV_2026_EN.pdf"
     ];
 
     for (const asset of critical) {
