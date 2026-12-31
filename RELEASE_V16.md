@@ -1,5 +1,7 @@
 # Professional Deck V16 · Final Release Certificate
 
+> **Documento histórico (oct 2026).** El deck actual tiene 8 capítulos y ha seguido evolucionando (automatización, casos, PDFs retirados al hub); este certificado describe la V16, no el estado vigente.
+
 **Repository:** `GracianB/professional-deck`  
 **Release:** V16 FINAL  
 **Date:** 2026-10-08  
