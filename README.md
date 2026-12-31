@@ -36,7 +36,7 @@ I work at the intersection of relationship management and the machinery that sup
 | Listen, investigate, map needs and remove friction. | Connect customer journeys, team workflows, evidence and decisions. | Build, document, test, teach and improve tools that fit real use. |
 | **Customer Success** | **Customer Operations / RevOps** | **Data, automation and applied AI** |
 
-The [interactive portfolio](https://gracianb.github.io/professional-deck/) is organized as a narrative you can explore: an operating model, an inspectable case, product experiments, international experience and a direct conversation.
+The [interactive portfolio](https://gracianb.github.io/professional-deck/) is organized as a narrative you can explore: an operating model, an inspectable case, product experiments, international experience and a direct conversation. The [automation showcase](https://gracianb.github.io/professional-deck/automation-showcase.html) and [playground](https://gracianb.github.io/professional-deck/automation-playground.html) collect the inspectable systems and simulations in English.
 
 ### A real operational case
 
@@ -71,7 +71,7 @@ The timeline and the city atlas provide context from my professional journey. Th
 
 The professional portfolio connects to independent work you can open yourself:
 
-[**Project OHANA**](https://gracianb.github.io/project-ohana/) · Browser game and systems experimentation  
+[**Project OHANA**](https://gracianb.github.io/project-ohana/) · Browser game and systems experimentation · [**Multiplayer**](https://gracianb.github.io/project-ohana-multiplayer/)  
 [**VØRTICE**](https://vortex-gilt-xi.vercel.app/) · Interactive WebGL visual instrument  
 [**Systems Lab**](https://gracianb.github.io/systems-lab/) · Software, AI and creative engineering
 

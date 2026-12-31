@@ -1,5 +1,7 @@
 # CSS Cascade Map · Professional Deck
 
+> **Artefacto histórico de mapeo.** Las métricas y el orden de carga reflejan el momento de generación; la fuente vigente son `tools/css-cascade-guard.mjs` y la CI de calidad.
+
 Generated from `main` before the refactor branch. This is a **mapping artifact**, not permission to delete CSS blindly.
 
 ## Production load order

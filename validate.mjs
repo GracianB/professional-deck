@@ -267,6 +267,17 @@ async function checkPdfRetirement(dir = "") {
 }
 await checkPdfRetirement();
 
+// The hub retired its third-party previews in Dec 2026; never link back to them.
+for (const retired of ["aga-vista-previa", "maria-romera-vista-previa"]) {
+  if (index.includes(retired)) errors.push("Retired hub preview linked from index: " + retired);
+}
+// Sitemap must list the public deck pages and nothing private or third-party.
+const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
+for (const page of ["automation-showcase.html", "automation-playground.html", "automation-command-center.html", "proyecto-bodytone.html", "proyecto-calculadora.html", "proyecto-linkedin.html", "proyecto-outreach.html"]) {
+  if (!sitemap.includes("https://gracianb.github.io/professional-deck/" + page)) errors.push("Sitemap missing public page: " + page);
+}
+if (/aga|maria/i.test(sitemap)) errors.push("Sitemap must not list third-party previews");
+
 forbid(index, /href="https:\/\/(?:gracianb\.github\.io\/revops-studio\/|github\.com\/GracianB\/revops-studio)"/i, "unfinished RevOps access");
 if (!index.includes("https://gracianb.github.io/revops-studio/demo.html")) errors.push("RevOps sample-data demo link missing");
 
