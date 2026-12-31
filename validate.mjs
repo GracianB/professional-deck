@@ -267,9 +267,15 @@ async function checkPdfRetirement(dir = "") {
 }
 await checkPdfRetirement();
 
-// The hub retired its third-party previews in Dec 2026; never link back to them.
-for (const retired of ["aga-vista-previa", "maria-romera-vista-previa"]) {
-  if (index.includes(retired)) errors.push("Retired hub preview linked from index: " + retired);
+// Third-party previews were retired from the hub and this deck in Dec 2026:
+// never link back to them, and fail if the preview folders return.
+for (const retired of ["aga-vista-previa", "maria-romera-vista-previa", "aga/", "maria-romera/"]) {
+  if (index.includes(retired)) errors.push("Retired third-party preview linked from index: " + retired);
+}
+for (const retiredDir of ["aga", "maria-romera"]) {
+  if (await fileExists(join(root, retiredDir, "index.html"))) {
+    errors.push("Retired third-party preview present in repo: " + retiredDir + "/index.html");
+  }
 }
 // Sitemap must list the public deck pages and nothing private or third-party.
 const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
