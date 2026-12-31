@@ -20,6 +20,7 @@
   let scrollFrame=0;
   // Preserve a deliberate full-only -> quick-view redirect for the next mode switch.
   let lastFallbackTarget=null;
+  let preservedFullReading=null;
   const visible=id=>{
     const node=document.getElementById(id);
     return Boolean(node&&node.matches("section.slide")&&getComputedStyle(node).display!=="none");
@@ -60,6 +61,10 @@
   function scrollToAnchor(id,anchor){
     const section=document.getElementById(id);
     if(!section)return;
+    if(id!==anchor.id){
+      section.scrollIntoView({block:"start",behavior:"instant"});
+      return;
+    }
     const deckBounds=deck.getBoundingClientRect();
     const line=deckBounds.top+Math.min(deckBounds.height*.42,310);
     let delta;
@@ -76,8 +81,13 @@
     deck.scrollTop=top;
   }
   function setFull(next,writeUrl=true,destination=null){
-    const anchor=readingAnchor();
+    const wasFull=full;
     const newMode=Boolean(next);
+    const currentReading=readingAnchor();
+    const anchor=!wasFull&&newMode&&preservedFullReading?.id===currentReading.id
+      ?preservedFullReading : currentReading;
+    if(wasFull&&!newMode) preservedFullReading=currentReading;
+    if(newMode||destination) preservedFullReading=null;
     const unchanged=full===newMode;
     full=newMode;
     render();
