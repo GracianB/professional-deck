@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: professional-deck-production-smoke
+  cancel-in-progress: true
+
 jobs:
   live:
     name: V19 live contract
